@@ -1,0 +1,13 @@
+# 中途岛战役电报指挥游戏依赖
+# Midway Telegram Commander Dependencies
+
+# Web框架
+flask>=2.0.0
+flask-cors>=3.0.0
+
+# AI对话（Kimi API）
+requests>=2.25.0
+
+# 可选依赖（用于增强功能）
+# colorama>=0.4.4        # 彩色终端输出
+# rich>=10.0.0           # 更强大的终端界面

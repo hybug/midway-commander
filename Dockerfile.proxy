@@ -1,0 +1,6 @@
+FROM ghcr.io/openclaw/openclaw:latest
+USER root
+RUN apk add --no-cache socat
+USER node
+COPY --chown=node:node start-with-proxy.sh /start.sh
+ENTRYPOINT ["/start.sh"]

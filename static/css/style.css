@@ -1,0 +1,485 @@
+/* 全局样式 */
+:root {
+    --bg-color: #1a1a2e;
+    --panel-bg: #16213e;
+    --panel-border: #0f3460;
+    --text-color: #e94560;
+    --text-secondary: #eaeaea;
+    --accent-color: #e94560;
+    --success-color: #4ecca3;
+    --warning-color: #f9a825;
+    --danger-color: #e94560;
+    --info-color: #3498db;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Serif SC', 'Courier Prime', monospace;
+    background-color: var(--bg-color);
+    color: var(--text-secondary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--panel-bg) 0%, var(--panel-border) 100%);
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.title {
+    font-size: 2rem;
+    color: var(--accent-color);
+    text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+/* 主游戏区域 */
+.game-main {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* 面板通用样式 */
+.panel {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.panel h3 {
+    color: var(--accent-color);
+    font-size: 1rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--panel-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 左侧面板 */
+.left-panel .panel p {
+    margin: 6px 0;
+    font-size: 0.9rem;
+}
+
+.left-panel span {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.time-display {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    font-weight: bold;
+    text-align: center;
+    margin: 10px 0;
+    font-family: 'Courier Prime', monospace;
+}
+
+.time-controls {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+/* 中间主面板 */
+.main-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.telegram-panel {
+    flex: 1;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.telegram-list {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 400px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.telegram-item {
+    background-color: var(--panel-bg);
+    border-left: 3px solid var(--accent-color);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+.telegram-item.incoming {
+    border-left-color: var(--info-color);
+}
+
+.telegram-item.outgoing {
+    border-left-color: var(--success-color);
+}
+
+.telegram-item.system {
+    border-left-color: var(--warning-color);
+    opacity: 0.8;
+}
+
+.telegram-item.error {
+    border-left-color: var(--danger-color);
+    background-color: rgba(233, 69, 96, 0.1);
+}
+
+.telegram-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.telegram-header .sender {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.telegram-header .time {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.telegram-content {
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.telegram-priority {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-left: 8px;
+}
+
+.priority-ROUTINE { background-color: #666; }
+.priority-PRIORITY { background-color: var(--info-color); }
+.priority-URGENT { background-color: var(--warning-color); }
+.priority-FLASH { background-color: var(--danger-color); }
+
+/* 电报表单 */
+.telegram-compose {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-select, .form-input, .form-textarea {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--panel-border);
+    color: var(--text-secondary);
+    padding: 10px;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.form-select:focus, .form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.form-textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* 命令面板 */
+.command-panel {
+    min-height: 150px;
+}
+
+.command-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.command-input-group .form-input {
+    flex: 1;
+}
+
+.command-hints {
+    color: var(--text-secondary);
+    opacity: 0.6;
+    margin-bottom: 10px;
+}
+
+.command-result {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 10px;
+    min-height: 60px;
+    white-space: pre-wrap;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+}
+
+/* 右侧面板 */
+.quick-actions .action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.ai-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ai-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.ai-name {
+    font-weight: bold;
+}
+
+.ai-status {
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.ai-status.online {
+    background-color: var(--success-color);
+    color: #000;
+}
+
+.event-list {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.85rem;
+}
+
+.event-item {
+    padding: 5px 0;
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.event-time {
+    color: var(--accent-color);
+    margin-right: 8px;
+}
+
+/* 按钮样式 */
+.btn-primary, .btn-small, .btn-action {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #c73e54 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover, .btn-small:hover, .btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(233, 69, 96, 0.4);
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.btn-small.active {
+    background: var(--success-color);
+    color: #000;
+}
+
+.btn-action {
+    padding: 8px;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.btn-large {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+}
+
+/* 模态框 */
+.modal {
+    display: flex;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, var(--panel-bg) 0%, var(--panel-border) 100%);
+    border: 2px solid var(--accent-color);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    max-width: 500px;
+}
+
+.modal-content h2 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    margin: 10px 0;
+}
+
+/* 状态样式 */
+.status-normal { color: var(--success-color); }
+.status-warning { color: var(--warning-color); }
+.status-danger { color: var(--danger-color); }
+
+.intel-unknown { color: var(--warning-color); }
+.intel-confirmed { color: var(--success-color); }
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--panel-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--panel-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+/* 底部 */
+.footer {
+    text-align: center;
+    padding: 15px;
+    border-top: 1px solid var(--panel-border);
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .game-main {
+        grid-template-columns: 240px 1fr 240px;
+    }
+}
+
+@media (max-width: 992px) {
+    .game-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .left-panel, .right-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .panel {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .left-panel, .right-panel {
+        grid-template-columns: 1fr;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .quick-actions .action-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 动画效果 */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.new-telegram {
+    animation: pulse 2s infinite;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.telegram-item {
+    animation: slideIn 0.3s ease;
+}
+
+/* 打字机效果 */
+.typing-effect::after {
+    content: '|';
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

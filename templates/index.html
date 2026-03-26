@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中途岛战役电报指挥游戏 | Midway Telegram Commander</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/retro_terminal.css') }}">
+    <style>
+        /* 启动画面 */
+        #boot-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #0a0f0a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            font-family: 'Courier New', monospace;
+            color: #33ff33;
+        }
+        
+        .boot-line {
+            margin: 5px 0;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 启动画面 -->
+    <div id="boot-screen">
+        <div id="boot-content"></div>
+    </div>
+
+    <!-- 主游戏界面 -->
+    <div id="game-container" class="hidden">
+        <div class="monitor-case">
+            <div class="monitor-brand">⚡ VACUUM TUBE TERMINAL SYSTEM ⚡</div>
+            
+            <div class="crt-screen">
+                <div class="screen-content">
+                    <!-- 标题栏 -->
+                    <header class="header-bar">
+                        <h1 class="game-title">★ MIDWAY COMMANDER ★</h1>
+                        <div class="status-display">
+                            <div class="status-item">
+                                <span class="status-label">TURN:</span>
+                                <span class="status-value" id="turn-display">--</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">TIME:</span>
+                                <span class="status-value" id="time-display">--:--</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">PHASE:</span>
+                                <span class="status-value" id="phase-display">--</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- 主面板 -->
+                    <div class="main-panel">
+                        <!-- 左侧面板 - 舰队状态 -->
+                        <aside class="side-panel">
+                            <div class="panel-title">📊 舰队状态</div>
+                            <div class="panel-content" id="fleet-panel">
+                                <div>舰队: TF17</div>
+                                <div>指挥官: 弗莱彻少将</div>
+                                <hr class="separator">
+                                <div>位置: <span id="fleet-position">--</span></div>
+                                <div>航向: <span id="fleet-heading">--</span>°</div>
+                                <div>速度: <span id="fleet-speed">--</span>节</div>
+                                <hr class="separator">
+                                <div>航母: <span id="carrier-count">--</span></div>
+                                <div>护航舰: <span id="escort-count">--</span></div>
+                            </div>
+                            
+                            <div class="panel-title" style="margin-top: 20px;">✈️ 航空状态</div>
+                            <div class="panel-content" id="aviation-panel">
+                                <div>就绪: <span id="ready-planes">--</span></div>
+                                <div>CAP: <span id="cap-count">--</span></div>
+                                <div>侦察中: <span id="recon-count">--</span></div>
+                                <div>攻击波: <span id="strike-count">--</span></div>
+                            </div>
+                        </aside>
+
+                        <!-- 中央面板 -->
+                        <main class="center-panel">
+                            <!-- 战术地图 -->
+                            <div class="map-display">
+                                <div class="panel-title" style="position: absolute; top: 5px; left: 10px; z-index: 10;">🗺️ 战术地图</div>
+                                <div class="map-grid"></div>
+                                <canvas id="tactical-map" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></canvas>
+                            </div>
+
+                            <!-- 通信记录 -->
+                            <div class="comm-display" id="comm-display">
+                                <div style="color: #1a8c1a; text-align: center; padding: 50px 0;">
+                                    等待通信...<br>
+                                    <span style="font-size: 12px;">请输入命令或与参谋对话</span>
+                                </div>
+                            </div>
+                        </main>
+
+                        <!-- 右侧面板 - 通信与情报 -->
+                        <aside class="side-panel">
+                            <div class="panel-title">📡 通信</div>
+                            <div class="panel-content" id="comm-panel">
+                                <div>待处理: <span id="pending-count" class="highlight">0</span></div>
+                                <hr class="separator">
+                                <div style="font-size: 11px; color: #1a8c1a;">
+                                    🗣️ 直接输入与参谋对话<br>
+                                    📜 "发给 [单位] [内容]" 发送电报
+                                </div>
+                            </div>
+                            
+                            <div class="panel-title" style="margin-top: 20px;">🎯 目标情报</div>
+                            <div class="panel-content" id="intel-panel">
+                                <div style="color: #666;">暂无目标情报</div>
+                            </div>
+                            
+                            <div class="panel-title" style="margin-top: 20px;">🌤️ 气象</div>
+                            <div class="panel-content" id="weather-panel">
+                                <div>能见度: <span id="visibility">--</span>海里</div>
+                                <div>云量: <span id="cloud-cover">--</span></div>
+                                <div>风速: <span id="wind-speed">--</span>节</div>
+                            </div>
+                        </aside>
+                    </div>
+
+                    <!-- 输入区 -->
+                    <div class="input-area">
+                        <div class="input-container">
+                            <span class="input-prompt">></span>
+                            <input type="text" 
+                                   id="command-input" 
+                                   class="terminal-input" 
+                                   placeholder="输入命令或与参谋对话..."
+                                   autocomplete="off"
+                                   spellcheck="false">
+                            <button id="send-btn" class="retro-btn">发送</button>
+                            <button id="next-phase-btn" class="retro-btn">下一阶段</button>
+                        </div>
+                        
+                        <!-- 快捷命令 -->
+                        <div class="quick-commands">
+                            <button class="quick-btn" onclick="insertCommand('勃朗宁，')">勃朗宁</button>
+                            <button class="quick-btn" onclick="insertCommand('塞利格曼，')">塞利格曼</button>
+                            <button class="quick-btn" onclick="insertCommand('航空官，')">航空官</button>
+                            <button class="quick-btn" onclick="insertCommand('情报官，')">情报官</button>
+                            <button class="quick-btn" onclick="insertCommand('导航官，')">导航官</button>
+                            <span style="color: #1a8c1a; margin: 0 10px;">|</span>
+                            <button class="quick-btn" onclick="insertCommand('发给 斯普鲁恩斯 ')">发给斯普鲁恩斯</button>
+                            <button class="quick-btn" onclick="insertCommand('状态')">状态</button>
+                            <button class="quick-btn" onclick="insertCommand('地图')">地图</button>
+                            <button class="quick-btn" onclick="insertCommand('帮助')">帮助</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+    <script>
+        // 启动序列
+        const bootLines = [
+            "VACUUM TUBE TERMINAL SYSTEM v2.4.2",
+            "Copyright (c) 1942 US Navy",
+            "",
+            "Initializing...",
+            "Loading memory core...",
+            "Checking vacuum tubes...",
+            "Calibrating display...",
+            "Connecting to fleet network...",
+            "Loading tactical map...",
+            "Loading aviation data...",
+            "Loading communication protocols...",
+            "",
+            "SYSTEM READY",
+            "Initializing BATTLE OF MIDWAY simulation...",
+            "",
+            "Press any key to continue..."
+        ];
+        
+        let bootIndex = 0;
+        const bootContent = document.getElementById('boot-content');
+        const bootScreen = document.getElementById('boot-screen');
+        const gameContainer = document.getElementById('game-container');
+        
+        function showBootLine() {
+            if (bootIndex < bootLines.length) {
+                const line = document.createElement('div');
+                line.className = 'boot-line';
+                line.style.animationDelay = '0s';
+                line.textContent = bootLines[bootIndex];
+                bootContent.appendChild(line);
+                bootIndex++;
+                setTimeout(showBootLine, bootIndex < 4 ? 100 : 200);
+            } else {
+                // 等待按键
+                document.addEventListener('keydown', startGame, { once: true });
+                document.addEventListener('click', startGame, { once: true });
+            }
+        }
+        
+        function startGame() {
+            bootScreen.style.display = 'none';
+            gameContainer.classList.remove('hidden');
+            
+            // 初始化游戏
+            if (typeof initGame === 'function') {
+                initGame();
+            }
+        }
+        
+        // 快捷命令插入
+        function insertCommand(text) {
+            const input = document.getElementById('command-input');
+            input.value = text;
+            input.focus();
+        }
+        
+        // 开始启动
+        showBootLine();
+    </script>
+</body>
+</html>

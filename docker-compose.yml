@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw
+    volumes:
+      - openclaw_home:/home/node
+    networks:
+      - openclaw-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: openclaw-nginx
+    ports:
+      - "0.0.0.0:18789:18789"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - openclaw-net
+    depends_on:
+      - openclaw
+
+volumes:
+  openclaw_home:
+
+networks:
+  openclaw-net:
+    driver: bridge
